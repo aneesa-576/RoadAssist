@@ -1,0 +1,63 @@
+const mongoose=require('mongoose');
+const vehicleSchema=new mongoose.Schema({
+    //owner
+    userId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:'User',
+        required:true
+    },
+    //brand
+    brand:{
+        type:String,
+        required:true,
+        trim:true
+    },
+    model:{
+        type:String,
+        required:true,
+        trim:true
+    },
+    year:{
+        type:Number,
+        required:true
+    },
+    color:{
+        type:String,
+        default:null
+    },
+    licensePlate:{
+        type:String,
+        required:true,
+        unique:true,
+        uppercase:true,
+        trim:true
+    },
+    //fuel
+    fuelType:{
+        type:String,
+        enum:['petrol','disel','electric','cng','hybrid'],
+        required:true
+    },
+    vehicleType:{
+        type:String,
+        enum:['car','bike','truck','bus','auto','van'],
+        required:true
+    },
+    //Insurance
+    insurance:{
+        policyNumber:{type:String,default:null},
+        provider:{type:String,default:null},
+        expiryDate:{type:String,default:null}
+    },
+
+    //serviceHistory
+    lastServiceDate:{type:Date,default:null},
+    mileage:{type:Number,default:0},
+    //Images
+    images:[{type:String}],
+    //status
+    isPrimary:{type:Boolean,default:false},
+    isActive:{type:Boolean,default:true}
+
+},{timestamps:true});
+module.exports=mongoose.model('Vehicle',vehicleSchema);
